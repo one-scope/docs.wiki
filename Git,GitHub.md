@@ -128,13 +128,7 @@ git wiki
 - git ls-remote
 
 
-
-
 # 逆引き
-逆引き用のページ作る？
-多分つくる
 
-- https://backlog.com/ja/git-tutorial/
-    - 逆引き
+https://github.com/one-scope/docs/wiki/Git逆引き
 
-- confluenceの何かをもとに戻すを内容全てwikiに書き写す
