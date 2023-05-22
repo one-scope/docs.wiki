@@ -1,12 +1,3 @@
-# 目次
-- [dockerとは](#anchor1)
-  - どうしてdockerを使うのか
-  - コンテナとは
-  - イメージとは
-- インストール
-  - ubuntuにインストール
-  - Windows11にDocker Desktopをインストール
-    - 個人的ハマりポイント
-- 実践編
-<a id = "anchor1"></a>
 # dockerとは
+dockerは意図した仮想環境を簡単に作成，配布，実行，削除するためのプラットフォーム
+> [[Docker入門（第一回）～Dockerとは何か、何が良いのか～ - さくらのナレッジ](https://knowledge.sakura.ad.jp/13265/)]
