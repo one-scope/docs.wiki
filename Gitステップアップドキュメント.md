@@ -2,9 +2,12 @@
 
 使用頻度の低いものなどはどんどん省いていきます。
 
+記載されたコマンドは一例であり、全ての使い方が記載されているわけではありません。
+
 より Git を詳しく知りたい場合は以下のリソースを参照してください。
 - https://www.atlassian.com/ja/git/tutorials
 - https://backlog.com/ja/git-tutorial/
+
 
 # 活用事例
 ## 簡易的なチーム開発（必要レベル１,２）
@@ -34,17 +37,60 @@
 
 ## レベル１
 - git clone
+    - 既存のリポジトリをディレクトリに複製します。
+    ```
+    $
+    ```
 - git init
+    - 作業ディレクトリに.gitディレクトリを作成し、空の新規リポジトリを作成します。
+    ```
+    $ git init 
+    ```
 - git remote add
+    - .git/config ファイルを変更し、リモートリポジトリを追加します。
+    ```
+    $ git rmeote add origin https://github.com/OWNER/REPOSITORY.git
+    ```
 - git config
-    - 基本的に一度設定すれば共通して使えるので詳しく知る必要はありません。
+    - 説明
+    ```
+    $
+    ```
 - git branch
+    - 説明
+    ```
+    $
+    ```
 - git switch
+    - 説明
+    ```
+    $
+    ```
 - git add
+    - 説明
+    ```
+    $
+    ```
 - git commit 
+    - 説明
+    ```
+    $
+    ```
 - git push
+    - 説明
+    ```
+    $
+    ```
 - README
+    - 説明
+    ```
+    $
+    ```
 - gitignore
+    - 説明
+    ```
+    $
+    ```
 ## レベル２
 - git remote
 - git status
