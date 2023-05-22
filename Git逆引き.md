@@ -1,3 +1,2 @@
-- https://backlog.com/ja/git-tutorial/
-    - 逆引きGitを参照
+- https://backlog.com/ja/git-tutorial/reference/
 - [何かを元に戻す](https://github.com/one-scope/docs/wiki/Git逆引き：何かを元に戻す)
