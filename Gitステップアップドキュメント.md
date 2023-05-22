@@ -1,3 +1,11 @@
+実務で Git を使うための最短ルートを記載する目的です。
+
+使用頻度の低いものなどはどんどん省いていきます。
+
+より Git を詳しく知りたい場合は以下のリソースを参照してください。
+- https://www.atlassian.com/ja/git/tutorials
+- https://backlog.com/ja/git-tutorial/
+
 # 活用事例
 ## 簡易的なチーム開発（必要レベル1,２）
 1. 最新状態のメインブランチを取得する。
@@ -52,7 +60,6 @@
 - git remote
 - git status
 - git log
-- git checkout
 - git reset
 - git checkout
 - git reflog
@@ -62,7 +69,7 @@
     - 競合
 - issue
 ## レベル3
-- git wiki
+- github wiki
 - git fork
 - git show
 - git diff
@@ -78,13 +85,14 @@
 - github actions
 - github project
 - github security 
-- github settingの中にあるいろいろ
-## レベル5
+- github setting
+## レベル5　
 よく使うのがあれば移す、逆にいらないものはここに持ってくる
+最終的にココはなくすかな？
 
 - git rebase 
 - git cherry-pick
-- filter-branch
+- git filter-branch
 - git stash
 - git gc
 - git blame
