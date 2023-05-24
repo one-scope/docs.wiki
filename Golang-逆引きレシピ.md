@@ -1,1 +1,2 @@
-* 
+* [ファイルに書き込む](https://github.com/one-scope/docs/wiki/Golang%E9%80%86%E5%BC%95%E3%81%8D%EF%BC%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%82%80)
+* [ファイルを移動する](https://github.com/one-scope/docs/wiki/Golang%E9%80%86%E5%BC%95%E3%81%8D%EF%BC%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E7%A7%BB%E5%8B%95%E3%81%99%E3%82%8B)
