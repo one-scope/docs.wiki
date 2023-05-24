@@ -37,9 +37,9 @@
 
 ## レベル１
 - git clone
-    - 既存のリポジトリをディレクトリに複製します。
+    - 既存のリポジトリをローカルディレクトリに複製します。
     ```
-    $
+    $ git clone https://github.com/OWNER/REPOSITORY.git
     ```
 - git init
     - 作業ディレクトリに.gitディレクトリを作成し、空の新規リポジトリを作成します。
@@ -52,45 +52,39 @@
     $ git rmeote add origin https://github.com/OWNER/REPOSITORY.git
     ```
 - git config
-    - 説明
+    - .git/configや.gitconfig ファイルを変更し、設定を変更します。.git/configの設定が優先となります。
     ```
-    $
+    $　git config --global user.email "YOUREMAIL@EXAMPLE.COM"
     ```
 - git branch
-    - 説明
+    - ブランチの作成や一覧表示などブランチに関わる操作を行います。
     ```
-    $
+    $ git branch hoge
     ```
 - git switch
-    - 説明
+    - .git/HEAD ファイルを変更し、使用するブランチを切り替えます。
     ```
-    $
+    $ git switch hoge
     ```
 - git add
-    - 説明
+    - 作業ディレクトリで変更されたファイルをインデックスに登録します。
     ```
-    $
+    $ git add .
     ```
 - git commit 
-    - 説明
+    - インデックスにあるファイルをローカルリポジトリに記録します。
     ```
-    $
+    $ git commit -m "hoge"
     ```
 - git push
-    - 説明
+    - ローカルリポジトリをリモートリポジトリへアップロードします。
     ```
-    $
+    $ git push origin hoge
     ```
 - README
-    - 説明
-    ```
-    $
-    ```
+    - リポジトリの説明を期待されるファイルです。github上で内容が表示されるなど特別な扱いを受けます。
 - gitignore
-    - 説明
-    ```
-    $
-    ```
+    - 特定のファイルやディレクトリをgitの追跡から外すためのファイルです。コマンドでの操作は提供されておらず直接書き換えます。
 ## レベル２
 - git remote
 - git status
