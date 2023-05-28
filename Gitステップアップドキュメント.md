@@ -70,12 +70,16 @@
     $ git checkout branch-name
     ```
 - git add
-    - 作業ディレクトリで変更されたファイルをインデックスに登録します。
+    - 作業ディレクトリで変更されたファイルの圧縮ファイルが作成しインデックスに登録します。
+    - ファイルの内容は圧縮ファイル(blob)で.git/objects/に保存します。
+    - ファイル名やディレクトリ構造は.git/indexに保存します。
     ```
     $ git add .
     ```
 - git commit 
     - インデックスにあるファイルをローカルリポジトリに記録します。
+    - 記録の度にディレクトリ構造を表すtreeオブジェクトとcommitオブジェクトを.git/objects/に保存します。
+    - HEADも変更します。
     ```
     $ git commit -m "hoge"
     ```
@@ -111,6 +115,7 @@
     ```
 - git checkout
     - refを移動させ、変更を元に戻します。
+    - ファイルを特定のコミットの状態にします。
     ```
     $ git checkout -- hoge
     ```
@@ -151,7 +156,13 @@
 - git tag
     - 指定したコミットにタグを作成などタグを操作します。
     ```
-    $ git tag -a tag-name commit -m "message"
+    $ git tag -a tag-name commit-hash -m "message"
+    ```
+- git stash
+    - 作業ディレクトリの編集を一時的に保存し、作業ディレクトリの変更は削除します。つまり、現在の編集を一時的に退避させます。
+    - 現在の作業でコミットはできないが他の作業をしなければならない時に使います。
+    ```
+    $ git stash save hoge
     ```
 - git rm 
     - インデックス、作業ディレクトリから指定ファイルを削除します。
@@ -166,7 +177,7 @@
 - git revert
     - 指定したコミットの変更を打ち消すコミットを作成します。
     ```
-    $ git revert commit
+    $ git revert commit-hash
     ```
 - git fetch
     - リモートリポジトリの状態をローカルリポジトリの専用のブランチへダウンロードします。
@@ -197,12 +208,52 @@
     - HTML,CSSなどで作成された静的ページを公開します。
 ## レベル５
 - git rebase 
+    - マージとは異なりブランチを統合する際、履歴を直線的に統合します。
+    - 複数のコミットを一つにまとめます。
+    ```
+    $ git rebase branch-name
+    ```
 - git cherry-pick
+    - 別のブランチから特定のコミットのみ現在のブランチに反映します。
+    ```
+    $ git cherry-pick commit-hash
+    ```
 - git filter-branch
-- git stash
+    - 指定のファイルを全てのコミット履歴から削除します。
+    - パスワードなど公開してはいけないファイルなどに使用します。
+    ```
+    $ git filter-branch --tree-filter 'rm -f hoge' HEAD
+    ```
 - git gc
+    - 利用できないオブジェクトを削除したり、オブジェクトの圧縮などを行います。
+    - git prune,git repack,git pack,git rerereを呼び出して実行しています。
+    ```
+    $ git gc --auto
+    ```
 - git blame
+    - ファイルの各行の最終編集者などの情報を表示します。
+    ```
+    $ git blame hoge
+    ```
 - git ls-files
+    - インデックスのファイルの情報を表示します。
+    ```
+    $ git ls-files -s
+    ```
 - git ls-remote
+    - リモートリポジトリのブランチやそのブランチの最終コミットを表示します。
+    ```
+    $ git ls-remote https://github.com/OWNER/REPOSITORY.git
+    ```
 - git switch
+    - refを変更させ、使用するブランチを切り替えます。
+    - このコマンドは実験的なものです。動作が変わる可能性があります。
+    ```
+    $ git switch branch-name
+    ```
 - git restore
+    - ファイルを特定のコミットの状態やaddされる前に戻したりします。
+    - このコマンドは実験的なものです。動作が変わる可能性があります。
+    ```
+    $ git restore --staged hoge
+    ```
