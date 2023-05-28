@@ -52,19 +52,20 @@
     $ git rmeote add origin https://github.com/OWNER/REPOSITORY.git
     ```
 - git config
-    - .git/configや.gitconfig ファイルを変更し、設定を変更します。.git/configの設定が優先となります。
+    - .git/configや.gitconfig ファイルを変更し、設定を変更します。
+    - .git/configの設定が優先となります。
     ```
     $　git config --global user.email "YOUREMAIL@EXAMPLE.COM"
     ```
 - git branch
     - ブランチの作成や一覧表示などブランチに関わる操作を行います。
     ```
-    $ git branch hoge
+    $ git branch branch-name
     ```
-- git switch
-    - .git/HEAD ファイルを変更し、使用するブランチを切り替えます。
+- git checkout
+    - refを変更させ、使用するブランチを切り替えます。
     ```
-    $ git switch hoge
+    $ git checkout branch-name
     ```
 - git add
     - 作業ディレクトリで変更されたファイルをインデックスに登録します。
@@ -79,7 +80,7 @@
 - git push
     - ローカルリポジトリをリモートリポジトリへアップロードします。
     ```
-    $ git push origin hoge
+    $ git push origin branch-name
     ```
 - README
     - リポジトリの説明を期待されるファイルです。github上で内容が表示されるなど特別な扱いを受けます。
@@ -102,14 +103,14 @@
     $ git log
     ```
 - git reset
-    - 作業ディレクトリ、インデックス、コミット履歴の変更を元に戻します。
+    - refを移動させ、作業ディレクトリ、インデックス、コミット履歴の変更を元に戻します。
     ```
     $ git reset
     ```
 - git checkout
-    - ブランチを切り替えたり、変更を元に戻したりします。
+    - refを移動させ、変更を元に戻します。
     ```
-    $ git checkout hoge
+    $ git checkout -- hoge
     ```
 - git reflog
     - refの変更履歴を表示します。
@@ -119,7 +120,7 @@
 - git pull
     - フェッチとマージを行いリモートブランチの状態をローカルブランチに反映します。
     ```
-    $ git pull origin hoge
+    $ git pull origin branch-name
     ```
 - プルリクエスト
     - GitHub上でブランチをマージする際、他の人にコードレビューやマージを依頼する機能のことです。
@@ -128,26 +129,64 @@
     - レビューが終了したらマージをします。
 - マージ競合
     - 複数のブランチが同じ箇所を変更した際、競合が発生します。
-- Issue
+- GitHub Issue
     - GitHubの機能で残りのタスクを管理するためなどで使われる。
 ## レベル３
-- github wiki
-- git fork
+- GitHub Wiki
+    - リポジトリごとに利用でき、一般的にリポジトリの説明などを書く機能です。
+- GitHub fork
+    - 他人のリモートリポジトリを自分のリモートリポジトリとしてコピーする機能です。他人のリポジトリへ影響を及ぼすことなく、開発に参加できます。ＯＳＳに参加する際などに使用します。
 - git show
+    -  ブロブ、ツリー、タグ、コミットの情報を表示します。
+    ```
+    $　git show
+    ```
 - git diff
+    - 指定したコミット間やブランチ間での変更差分を表示します。
+    ```
+    $ git diff hoge..fuga
+    ```
 - git tag
+    - 指定したコミットにタグを作成などタグを操作します。
+    ```
+    $ git tag -a tag-name commit -m "message"
+    ```
 - git rm 
+    - インデックス、作業ディレクトリから指定ファイルを削除します。
+    ```
+    $ git rm hoge
+    ```
 - git mv
+    - ファイル、ディレクトリ、シンボリックリンクを移動したり、名前を変更したりします。
+    ```
+    $ git mv hoge fuga
+    ```
 - git revert
-- git restore
+    - 指定したコミットの変更を打ち消すコミットを作成します。
+    ```
+    $ git revert commit
+    ```
 - git fetch
+    - リモートリポジトリの状態をローカルリポジトリの専用のブランチへダウンロードします。
+    そのためローカルリポジトリへの影響はありません。
+    - 他の人の作業内容を確認する際に利用します。
+    ```
+    $ git fetch origin master
+    ```
 - git merge
+    - 主に２つのブランチの統合をします。
+    - 競合が発生した場合、手動で解決します。
+    ```
+    $ git merge branch-name
+    ```
 - LICENSE
+    - リポジトリの利用規約のようなものです。リポジトリに対して他人が何をしていいのかを明記します。
+    - LICENSEがない場合はデフォルトの著作権法が適用されます。
 ## レベル４
-- github actions
-- github project
-- github security 
-- github setting
+- GitHub Actions
+- GitHub Project
+- GitHub Security 
+- GitHub Setting
 ## レベル５
 - git rebase 
 - git cherry-pick
