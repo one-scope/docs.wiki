@@ -7,6 +7,8 @@
 より Git を詳しく知りたい場合は以下のリソースを参照してください。
 - https://www.atlassian.com/ja/git/tutorials
 - https://backlog.com/ja/git-tutorial/
+- https://git-scm.com/doc
+- https://docs.github.com/ja
 
 
 # 活用事例
@@ -122,7 +124,7 @@
     ```
     $ git pull origin branch-name
     ```
-- プルリクエスト
+- GitHub Pull requests
     - GitHub上でブランチをマージする際、他の人にコードレビューやマージを依頼する機能のことです。
 - レビューとマージ
     - プルリクエストを依頼された際、コードに問題がないか確認し、問題があった場合指摘することです。
@@ -184,9 +186,15 @@
     - LICENSEがない場合はデフォルトの著作権法が適用されます。
 ## レベル４
 - GitHub Actions
-- GitHub Project
-- GitHub Security 
-- GitHub Setting
+    - GitHubの仮想マシンで動くCI/CDのプラットフォームです。
+    - Issueの作成やPushをトリガーにできます。
+- GitHub Projects
+    - 紐づけたリポジトリの Issue と Pull request で構築されています。
+    - リポジトリのTODO管理などで使われています。
+- GitHub Settings
+    - リポジトリへの権限をもつユーザーを管理などリポジトリの設定をします。
+- GitHub Pages 
+    - HTML,CSSなどで作成された静的ページを公開します。
 ## レベル５
 - git rebase 
 - git cherry-pick
@@ -196,4 +204,5 @@
 - git blame
 - git ls-files
 - git ls-remote
-
+- git switch
+- git restore
