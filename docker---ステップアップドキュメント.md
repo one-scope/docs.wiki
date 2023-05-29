@@ -5,7 +5,9 @@ dockerは意図した仮想環境を簡単に作成，配布，実行，削除�
 > [「Docker」を全く知らない人のために「Docker」の魅力を伝えるための「Docker」入門 - Qiita](https://qiita.com/odekekepeanuts/items/4604f530fe25786240db)
 >
 > [コンテナを使う動機　なぜDocker（コンテナ）が期待されるのか - Qiita](https://qiita.com/NewGyu/items/d0b0d6074e13acd51f3e)
-- どうしてdockerを使うのか
+<br>
+
+- **どうしてdockerを使うのか**
 
 軽量な仮想環境を簡単に構築できるから．
 
