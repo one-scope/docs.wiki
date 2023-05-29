@@ -296,7 +296,7 @@ $ docker run -v $(pwd):/docker ubuntu:18.04 ls
 README.md
 ```
 ※ pwd はカレントディレクトリのフルパスを出力するコマンド<br>
-※ -v HOST:GUEST -v HOST:GUEST のように複数指定できる
+※ -v HOST:GUEST -v HOST:GUEST のように複数指定できる<br>
 <br>
 
 - コンテナのポートをホストのポートに割り当ててコンテナを起動し、コマンドを実行する
@@ -316,7 +316,7 @@ $ docker run -p 8001:8000 python:3.7 python -m http.server
 ```
 ※ python -m http.server はカレントディレクトリを公開する HTTP サーバーを起動するコマンド<br>
 ※ ホストの Web ブラウザで http://localhost:8001/ にアクセスすると、コンテナ内のディレクトリを見れる<br>
-※ -p HOST:GUEST -p HOST:GUEST のように複数指定できる
+※ -p HOST:GUEST -p HOST:GUEST のように複数指定できる<br>
 <br>
 
 - 環境変数を指定してコンテナを起動し、コマンドを実行する
@@ -331,7 +331,7 @@ docker run -e ENV=VAR IMAGE COMMAND [ARG...]
 $ docker run -e A=10 --rm ubuntu:18.04 bash -c 'echo ${A}'
 10
 ```
-※ -e ENV=VAR -e ENV=VAR のように複数指定できる
+※ -e ENV=VAR -e ENV=VAR のように複数指定できる<br>
 <br>
 
 - 起動中のコンテナで別のコマンドを実行する
@@ -404,7 +404,7 @@ docker build -t IMAGE PATH
 $ docker build -t thamaji/golang:11 .
 ```
 ※ IMAGE は「リポジトリ名/イメージ名:タグ」の形式。リポジトリ名は dockerhub 上のリポジトリだが、ローカルだけで運用する場合は実在しなくてもいい<br>
-※ PATH は Dockerfile のあるディレクトリのパス
+※ PATH は Dockerfile のあるディレクトリのパス<br>
 <br>
 
 - イメージを書き出す
@@ -515,7 +515,7 @@ $ docker run --rm --dns 192.168.0.254 python:3.7 ping xxx.fujiyama
 PING nextcloud.fujiyama (192.168.100.89) 56(84) bytes of data.
 64 bytes from nextcloud.fujiyama (192.168.100.89): icmp_seq=1 ttl=63 time=1.49 ms
 ```
-※ 社内ネットワークのホスト名を使いたいときに指定
+※ 社内ネットワークのホスト名を使いたいときに指定<br>
 <br>
 
 - 特権モードでコンテナを起動し、コマンドを実行する
@@ -533,7 +533,7 @@ docker run --privileged IMAGE COMMAD [ARG...]
 ```
 $ docker run --privileged ubuntu:18.04
 ```
-※ コンテナ内で mount コマンドを使うときなどに指定する
+※ コンテナ内で mount コマンドを使うときなどに指定する<br>
 <br>
 
 - コンテナをバックグラウンドで起動し、docker デーモンとともに自動起動するようにする
