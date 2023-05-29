@@ -14,18 +14,19 @@ dockerは意図した仮想環境を簡単に作成，配布，実行，削除�
 それを解消するのがdocker．dockerはOSの中でOSを立ち上げているのではなく，OSの中に小部屋 (コンテナ) を作って自分のOSの環境とは隔離してあげることで，疑似的にその小部屋だけの環境を作っている．これがコンテナ型の仮想環境という．
 
 コンテナ型の何が良いかというと，小部屋の中のOSの基本的な機能は，自分のOSの機能と共有している部分にある．これをすることでハイパーバイザ型よりも効率的に仮想環境での作業ができる．要はコンテナ型は無駄がないということ．
+
 ![image](https://github.com/one-scope/docs/assets/93305622/1355356d-4888-41c1-897d-65c0fa82795c)
 > Docker入門（第一回）～Dockerとは何か、何が良いのか～ - さくらのナレッジ より引用
 
 また，簡単に仮想環境を構築できることもメリットの一つ．小部屋を作るのにdockerをくちゃくちゃいじったりしなくてよくて，設計書としてのコード (イメージ) を用意してそれを実行するだけで簡単にその環境が建つ．
 
-### コンテナとは
+- コンテナとは
 
 コンテナとは上の説明で言うところの小部屋に当たる．
 
 コンテナはイメージから簡単に作成できたり，その環境が気に入らなくなったら簡単に削除できたりする．
 
-### イメージとは
+- イメージとは
 
 コンテナを作成する際に必要になるもの．コンテナの設計書．
 
@@ -93,6 +94,7 @@ DISTRIB_RELEASE=18.04
 DISTRIB_CODENAME=bionic
 DISTRIB_DESCRIPTION="Ubuntu 18.04 LTS"
 ```
+<br>
 
 - コンテナを起動して対話的なコマンドを実行する
 
@@ -124,6 +126,7 @@ DISTRIB_DESCRIPTION="Ubuntu 18.04 LTS"
 root@de30a84ec94b:/# exit
 exit
 ```
+<br>
 
 - コンテナを起動してコマンドを実行し、コマンドの終了とともにコンテナを削除する
 
@@ -142,6 +145,7 @@ DISTRIB_RELEASE=18.04
 DISTRIB_CODENAME=bionic
 DISTRIB_DESCRIPTION="Ubuntu 18.04 LTS"
 ```
+<br>
 
 - コンテナの一覧を見る
 
@@ -158,6 +162,7 @@ $ docker ps -a
 CONTAINER ID        IMAGE                               COMMAND                  CREATED             STATUS                     PORTS               NAMES
 de30a84ec94b        ubuntu:18.04                        "bash"                   5 days ago          Exited (0) 5 days ago                          angry_wescoff
 ```
+<br>
 
 - コンテナを削除する
 
@@ -188,6 +193,7 @@ $ docker images
 REPOSITORY                          TAG                 IMAGE ID            CREATED             SIZE
 ubuntu                              18.04               113a43faa138        7 weeks ago         81.2MB
 ```
+<br>
 
 - イメージを削除する
 
@@ -216,6 +222,7 @@ Deleted: sha256:4623c1261922a7c66e33d11ab04440fc4a98b1990c8cb4142e8a1b65159d3eae
 Deleted: sha256:1a093a40baf250f4cd06f7debcb58f2aa15ede398dfd5310564c53cee8ccb3eb
 Deleted: sha256:541a744cc1360cf3447dc1b25af44c1e8a967c2593af0d5cd0764e7b8f1047da
 ```
+<br>
 
 - コンテナをバックグラウンドで起動し、コマンドを実行する
 
@@ -237,6 +244,7 @@ docker run -d IMAGE COMMAND [ARG...]
 $ docker run -d ubuntu:18.04 bash -c 'while sleep 1000; do :; done'
 08975c763a33eae8c5840ab917c7d0c843ab11f926a4415d521d3bda85bc68aa
 ```
+<br>
 
 - 起動しているコンテナを停止する
 
@@ -251,6 +259,7 @@ docker kill CONTAINER
 ```
 $ docker kill 08975c763a3308975c763a33
 ```
+<br>
 
 - コンテナに名前を付けて起動する
 
@@ -288,6 +297,7 @@ README.md
 ```
 ※ pwd はカレントディレクトリのフルパスを出力するコマンド<br>
 ※ -v HOST:GUEST -v HOST:GUEST のように複数指定できる
+<br>
 
 - コンテナのポートをホストのポートに割り当ててコンテナを起動し、コマンドを実行する
 
@@ -307,6 +317,7 @@ $ docker run -p 8001:8000 python:3.7 python -m http.server
 ※ python -m http.server はカレントディレクトリを公開する HTTP サーバーを起動するコマンド<br>
 ※ ホストの Web ブラウザで http://localhost:8001/ にアクセスすると、コンテナ内のディレクトリを見れる<br>
 ※ -p HOST:GUEST -p HOST:GUEST のように複数指定できる
+<br>
 
 - 環境変数を指定してコンテナを起動し、コマンドを実行する
 
@@ -321,6 +332,7 @@ $ docker run -e A=10 --rm ubuntu:18.04 bash -c 'echo ${A}'
 10
 ```
 ※ -e ENV=VAR -e ENV=VAR のように複数指定できる
+<br>
 
 - 起動中のコンテナで別のコマンドを実行する
 
@@ -336,6 +348,7 @@ $ docker exec db680ec8ff98 ps
     1 ?        00:00:00 python
    23 ?        00:00:00 ps
 ```
+<br>
 
 - 起動中のコンテナで別の対話的なコマンドを実行する
 
@@ -375,6 +388,7 @@ $ docker inspect f4a970b050d0
 :
 :
 ```
+<br>
 
 - Dockerfile をビルドしてイメージをつくる
 
@@ -391,6 +405,7 @@ $ docker build -t thamaji/golang:11 .
 ```
 ※ IMAGE は「リポジトリ名/イメージ名:タグ」の形式。リポジトリ名は dockerhub 上のリポジトリだが、ローカルだけで運用する場合は実在しなくてもいい<br>
 ※ PATH は Dockerfile のあるディレクトリのパス
+<br>
 
 - イメージを書き出す
 
@@ -411,6 +426,7 @@ docker save -o FILE IMAGE
 ```
 $ docker save -o ubuntu18.04.image ubuntu:18.04
 ```
+<br>
 
 - イメージを読み込む
 
@@ -444,6 +460,7 @@ docker run -u UID:GID IMAGE CONTAINER COMMAND [ARG...]
 $ docker run -u $(id -u):$(id -g) ubuntu:18.04 id
 uid=1000 gid=1000 groups=1000
 ```
+<br>
 
 - ワーキングディレクトリを指定してコンテナを起動し、コマンドを実行する
 
@@ -457,6 +474,7 @@ docker run -w DIR IMAGE COMMAND [ARG...]
 $ docker run -w /tmp --rm ubuntu:18.04 pwd
 /tmp
 ```
+<br>
 
 - エントリーポイントを変更してコンテナを起動し、コマンドを実行する
 
@@ -476,6 +494,7 @@ docker run --entrypoint ENTRYPOINT IMAGE COMMAND [ARG...]
 $ docker run --entrypoint echo ubuntu:18.04 a b c
 a b c
 ```
+<br>
 
 - DNSを指定してコンテナを起動し、コマンドを実行する
 
@@ -497,6 +516,7 @@ PING nextcloud.fujiyama (192.168.100.89) 56(84) bytes of data.
 64 bytes from nextcloud.fujiyama (192.168.100.89): icmp_seq=1 ttl=63 time=1.49 ms
 ```
 ※ 社内ネットワークのホスト名を使いたいときに指定
+<br>
 
 - 特権モードでコンテナを起動し、コマンドを実行する
 
@@ -514,6 +534,7 @@ docker run --privileged IMAGE COMMAD [ARG...]
 $ docker run --privileged ubuntu:18.04
 ```
 ※ コンテナ内で mount コマンドを使うときなどに指定する
+<br>
 
 - コンテナをバックグラウンドで起動し、docker デーモンとともに自動起動するようにする
 
