@@ -48,7 +48,8 @@
     $ git init 
     ```
 - git remote add
-    - .git/config ファイルを変更し、他のリポジトリと接続します。
+    - .git/config ファイルを変更し、他のリポジトリのアクセス先、URLに名前を付けて扱いやすくしています。
+    - originなども実態はアクセス先、URLです。
     ```
     $ git rmeote add origin https://github.com/OWNER/REPOSITORY.git
     ```
@@ -65,7 +66,8 @@
     $ git branch branch-name
     ```
 - git checkout
-    - .git/HEADを変更し、ブランチを切り替えます。
+    - ブランチ名を渡すと移動先のブランチの最終コミットのデータを作業ディレクトリに展開します。
+    - その後.git/HEADを変更し、ブランチを切り替えます。
     ```
     $ git checkout branch-name
     ```
@@ -115,8 +117,8 @@
     $ git reset
     ```
 - git checkout
-    - 変更を元に戻します。
-    - ファイルを特定のコミットの状態にします。
+    - コミットとパスを渡すと指定したコミットのデータを作業ディレクトリに展開します。
+    - パスを渡すとステージしていない変更を取り消します。
     ```
     $ git checkout -- hoge
     ```
@@ -147,6 +149,8 @@
     ```
 - git tag
     - 指定したコミットにタグを作成などタグを操作します。
+    - タグは.git/refs/tags/に保存します。
+    - 名前などオプションを付けるとタグオブジェクトも作成し、.git/objectsに保存します。
     ```
     $ git tag -a tag-name commit-hash -m "message"
     ```
