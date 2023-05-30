@@ -10,3 +10,5 @@
 ### Golang
 - [実践入門](https://github.com/one-scope/docs/wiki/Golang-%E5%AE%9F%E8%B7%B5%E5%85%A5%E9%96%80)
 - [逆引きレシピ](https://github.com/one-scope/docs/wiki/Golang-%E9%80%86%E5%BC%95%E3%81%8D%E3%83%AC%E3%82%B7%E3%83%94)
+
+### Rust
