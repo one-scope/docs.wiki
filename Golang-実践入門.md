@@ -15,6 +15,9 @@
 
 ## Hello World
 
+リポジトリを作成し、[このリポジトリ](https://github.com/one-scope/golang-devcontainer)の `.devcontainer` ディレクトリ、`.vscode` ディレクトリをコピーします。  
+Visual Studio Code を起動して、コマンドパレット(Ctrl + Shift + P)から `Dev Containers: Reopen in Container` を実行して devcontainer を起動します。
+
 リポジトリの直下で以下を実行し、モジュールを初期化します。  
 モジュールは、プロジェクトのようなもので依存しているパッケージや Golang のバージョンを管理するものです。  
 成功すると `go.mod` ファイルが作成されます。
