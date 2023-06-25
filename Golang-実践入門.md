@@ -255,7 +255,56 @@ for _, v := range m {
 }
 ```
 
-### break と continue
+### break
+
+break を使うとループを途中で抜けることが可能です。
+以下のコードは `i % 5 == 0` を満たすときにループを抜けるため、`i = 5` までしか出力が行われません。
+
+```go
+for i := 1; i <= 10; i++ {
+    println(i)
+    if i % 5 == 0 {
+        break
+    }
+}
+```
+
+また、ネストされたループの場合、その break が含まれているスコープの for しか抜けることは無いことに注意してください。
+
+```go
+for {
+    for {
+       break 
+    }
+    // ここに抜ける
+}
+```
+
+もしもネストされたループを全て抜けたい場合は `goto` 等を用いることが有効です。
+
+```go
+for {
+    for {
+        goto L
+    }
+}
+L:
+```
+
+### continue
+
+continue を使うと continue 移行の処理をスキップして次のループの処理を行うことが可能です。
+以下は偶数の総和を求めるコードの例です。
+
+```go
+evenSum := 0
+for i := 1; i <= 10; i++ {
+    if i % 2 != 0 {
+        continue
+    }
+    evenSum += i
+}
+```
 
 ## 関数
 
@@ -314,7 +363,58 @@ func Max[V constraints.Ordered](v1 V, v2 V) V {
 }
 ```
 
-## 構造体
+## 構造体(struct)
+
+`struct` は `int` や `string`、また `struct` や `[]int` などのような複数のデータ型をひとまとめにして扱うことのできるデータ型のことです。
+
+**構造体の定義**
+
+以下は todo リストにおける task を struct で定義した際の例です。
+
+```go
+type Task struct {
+    ID int              // id
+    Title string        // タイトル
+    Deadline time.Time  // 締め切り日時
+    Author string       // 担当者
+    Tags []string       // タグ一覧
+}
+```
+
+**構造体変数の宣言**
+
+```go
+task := Task{
+    ID: 1,
+    Title: "hoge",
+    Deadline: time.Now(),
+    Author: "onescope",
+    Tags: []string{"important", "easy"},
+}
+```
+
+構造体へのポインタとして宣言する場合は `&` をつければ良いです。
+
+```go
+task := &Task{
+    ID: 1,
+    Title: "hoge",
+    Deadline: time.Now(),
+    Author: "onescope",
+    Tags: []string{"important", "easy"},
+}
+```
+
+**構造体のフィールドへのアクセス**
+
+`{構造体変数}.{フィールド}` でアクセスをすることが可能です。
+
+```go
+fmt.Println(task.Title)  // hoge
+task.Title = "fuga"
+fmt.Println(task.Title)  // fuga
+```
+
 
 ## map と slice
 
