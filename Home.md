@@ -12,3 +12,5 @@
 - [逆引きレシピ](https://github.com/one-scope/docs/wiki/Golang-%E9%80%86%E5%BC%95%E3%81%8D%E3%83%AC%E3%82%B7%E3%83%94)
 
 ### Rust
+
+- [入門](https://example.com)
