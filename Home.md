@@ -13,4 +13,4 @@
 
 ### Rust
 
-- [超入門](https://github.com/one-scope/docs/wiki/Rust-%E5%85%A5%E9%96%80)
+- [入門](https://github.com/one-scope/docs/wiki/Rust-%E5%85%A5%E9%96%80)
