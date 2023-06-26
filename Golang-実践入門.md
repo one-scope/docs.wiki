@@ -449,6 +449,64 @@ s := make([]int, 0, 100)
 
 ## パッケージ
 
+パッケージとは、関数や型などを一まとめにしたもののことです。
+私たちがいつも書く `package main` は、その Go ソースファイルが main パッケージに属することを意味しています。また、main パッケージは複数のパッケージの中でも一番最初に実行されるパッケージであることを意味します。
+
+具体的な例として、以下のような Go プロジェクトを考えてみましょう。
+
+```
+.
+├── cow
+│  └── cow.go
+├── go.mod
+└── main.go
+```
+
+`main.go`
+
+```go
+package main
+
+import "example/cow"
+
+func main() {
+	cow.Say("hi!")
+}
+```
+
+`cow.go`
+
+```go
+package cow
+
+import "fmt"
+
+func Say(message string) {
+	fmt.Printf("🐮 < %s\n", message)
+}
+
+func say(message string) {
+	fmt.Printf("🐃 < %s\n", message)
+}
+```
+
+`go.mod`
+
+```go
+module example
+
+go 1.20
+```
+
+自分で package を作成してそれを import したい場合、import の箇所に `{module_name}/{path/to/package}` という形式で記述すれば良いです。
+例えば、今回の場合は module name が `example` であり、`cow` package は module のルート(一番上)から見て `/cow` にあるため、import するときは `import example/cow` というように記述をすれば良いです。
+また、外部パッケージの関数や型を使う時は、使いたいものの前に `{package_name}.` を付ければ良いです。これは `fmt.Println` などと同様です。
+
+**注意**
+
+Go では関数や型を外部パッケージに公開するかは名前の先頭が大文字か小文字かで区別され、大文字なら公開(public)、小文字なら非公開(private)となります。そのため、main package で cow package の `say()` を呼ぼうとしても、`say()` は private な関数なので呼び出しをすることができないことに注意してください。
+
+
 ## エラーハンドリング
 
 ## 標準パッケージ
