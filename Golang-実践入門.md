@@ -415,22 +415,68 @@ task.Title = "fuga"
 fmt.Println(task.Title)  // fuga
 ```
 
+## slice
 
-## map と slice
+slice とは可変長配列のことを指します。名前の通り、動的に配列のサイズを変更することが可能です。
+
+宣言は以下のようにして行います。
+
+```go
+s := []int{}
+```
+
+サイズ、キャパシティを与えて宣言することも可能です。
+
+```go
+s := make([]int, 0, 100)
+```
+
+要素の追加は append ビルトイン関数で可能です。
+
+```go
+s := make([]int, 0)
+s = append(s, 1)
+```
+
+要素の削除はスライスをすることで可能であり、ビルトイン関数は特に存在しません。
+
+```go
+s := []int{1, 2, 3}
+s = s[:len(s)-1] // 3 が削除される
+```
+
+## map
+
+map とは連想配列のことを指します。slice や array は int でしか indexing をすることはできませんが、map を使うことで string や struct などを key として indexing をすることが可能となります。
+
+宣言は以下のようにして行います。
 
 ```go
 m := map[string]int{}
 ```
+
+また、slice と同様にサイズを与えて宣言を行うことも可能です。
+
+```go
+m := make(map[string]int, 10)
+```
+
+key と value の格納は以下のようにして行います。
 
 ```go
 m := map[string]int{}
 m["key"] = 100
 ```
 
+特定の key を map から削除する際は以下のようにします。
+
 ```go
 m := map[string]int{"key": 100}
 delete(m, "key")
 ```
+
+map は array や slice と同様に走査をすることが可能です。
+`for key, value := range map` のようにします。
 
 ```go
 m := map[string]int{"key": 100}
@@ -439,13 +485,10 @@ for k, v := range m {
 }
 ```
 
-```go
-s := []int{}
-```
+**注意**
 
-```go
-s := make([]int, 0, 100)
-```
+map を走査する際、map から key と value が取り出される順番はランダムとなることに注意してください。
+https://go.dev/play/p/gsKlsUSw7nU
 
 ## パッケージ
 
