@@ -13,6 +13,7 @@
 
 - [https://github.com/jmoiron/sqlx](https://github.com/jmoiron/sqlx)
 - [https://github.com/doug-martin/goqu](https://github.com/doug-martin/goqu)
+- [github.com/mattn/go-sqlite3](http://github.com/mattn/go-sqlite3)
 
 ## HTTP Server
 
