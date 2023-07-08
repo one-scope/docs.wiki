@@ -15,3 +15,7 @@
 ### Rust
 
 - [入門](https://github.com/one-scope/docs/wiki/Rust-%E5%85%A5%E9%96%80)
+
+### F#
+
+- [最初の一歩](https://github.com/one-scope/docs/wiki/F%23-%E6%9C%80%E5%88%9D%E3%81%AE%E4%B8%80%E6%AD%A9)
