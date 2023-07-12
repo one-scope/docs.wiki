@@ -293,6 +293,7 @@
 
 ## 並列・並行
 - [github.com/sourcegraph/conc](https://github.com/sourcegraph/conc)
+- [golang.org/x/sync/singleflight](https://pkg.go.dev/golang.org/x/sync/singleflight)
 
 ## 日付処理
 - [github.com/thamaji/date](http://github.com/thamaji/date)
