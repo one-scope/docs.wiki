@@ -185,6 +185,7 @@
 - [github.com/antonmedv/expr](http://github.com/antonmedv/expr)
 - [github.com/d5/tengo](http://github.com/d5/tengo)
 - [github.com/robertkrimen/otto](http://github.com/robertkrimen/otto)
+- [github.com/dop251/goja](https://github.com/dop251/goja)
 
 ## 日付処理
 - [github.com/thamaji/date](http://github.com/thamaji/date)
