@@ -93,6 +93,9 @@
 ## WebSocket
 - [github.com/gorilla/websocket](http://github.com/gorilla/websocket)
 
+## WebDAV
+- [golang.org/x/net/webdav](https://pkg.go.dev/golang.org/x/net/webdav)
+
 ## YAML
 - [github.com/go-yaml/yaml](https://github.com/go-yaml/yaml)
 
@@ -122,6 +125,7 @@
 - [github.com/mattn/go-runewidth](http://github.com/mattn/go-runewidth)
 - [github.com/go-playground/colors](http://github.com/go-playground/colors)
 - [github.com/mattn/go-shellwords](http://github.com/mattn/go-shellwords)
+- [github.com/charmbracelet/bubbletea](https://github.com/charmbracelet/bubbletea)
 
 ## ツール
 - [github.com/mitchellh/gox](http://github.com/mitchellh/gox)
@@ -154,8 +158,13 @@
 - [github.com/rs/zerolog/log](http://github.com/rs/zerolog/log)
 - [github.com/uber-go/zap](https://github.com/uber-go/zap)
 
-## 画像処理
+## 画像
 - [github.com/Kodeworks/golang-image-ico](http://github.com/Kodeworks/golang-image-ico)
+- [golang.org/x/image/tiff](https://pkg.go.dev/golang.org/x/image/tiff)
+- [golang.org/x/image/webp](https://pkg.go.dev/golang.org/x/image/webp)
+- [golang.org/x/image/bmp](https://pkg.go.dev/golang.org/x/image/bmp)
+
+## 画像処理
 - [github.com/anthonynsimon/bild](http://github.com/anthonynsimon/bild)
 - [github.com/fogleman/gg](http://github.com/fogleman/gg)
 - [github.com/llgcode/draw2d](http://github.com/llgcode/draw2d)
