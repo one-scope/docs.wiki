@@ -55,7 +55,7 @@
 - [github.com/golang-jwt/jwt](http://github.com/golang-jwt/jwt)
 
 ## KVS
-- [https://github.com/dgraph-io/badger](https://github.com/dgraph-io/badger)
+- [github.com/dgraph-io/badger](https://github.com/dgraph-io/badger)
 
 ## LDAP
 - [github.com/go-ldap/ldap](http://github.com/go-ldap/ldap)
@@ -74,8 +74,8 @@
 - [github.com/golang/protobuf](http://github.com/golang/protobuf)
 
 ## RDB
-- [https://github.com/jmoiron/sqlx](https://github.com/jmoiron/sqlx)
-- [https://github.com/doug-martin/goqu](https://github.com/doug-martin/goqu)
+- [github.com/jmoiron/sqlx](https://github.com/jmoiron/sqlx)
+- [github.com/doug-martin/goqu](https://github.com/doug-martin/goqu)
 - [github.com/mattn/go-sqlite3](http://github.com/mattn/go-sqlite3)
 
 ## Slack
