@@ -19,3 +19,4 @@
 ### F#
 
 - [最初の一歩](https://github.com/one-scope/docs/wiki/F%23-%E6%9C%80%E5%88%9D%E3%81%AE%E4%B8%80%E6%AD%A9)
+- [実践入門](https://github.com/one-scope/docs/wiki/F%23-%E5%AE%9F%E8%B7%B5%E5%85%A5%E9%96%80)
