@@ -991,7 +991,7 @@ module Piyo =
 
 F# や C# などの .NET ライブラリは一般的に [NuGet](https://www.nuget.org/) というリポジトリで管理されています。  
 `#r "nuget: ライブラリ名"` と書くことでそのライブラリをロードすることができます。  
-下の例は `FSharp.Data` という外部ライブラリをロードし、そのライブラリに定義されている `Http.RequestString` という関数を使って Google から F# で検索した結果のページを取得しています。
+下の例は `FSharp.Data` という外部ライブラリをロードし、そのライブラリに定義されている `FSharp.Data.Http.RequestString` という関数を使って Google から F# で検索した結果のページを取得しています。
 
 ```fsharp
 #r "nuget: FSharp.Data"
