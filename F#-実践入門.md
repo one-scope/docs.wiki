@@ -1000,6 +1000,13 @@ open FSharp.Data
 let response = Http.RequestString("https://www.google.com/search?q=F%23")
 ```
 
+バージョン番号を指定して、特定のバージョンのモジュールをロードすることもできます。  
+（バージョン番号を省略した場合、安定版の最新バージョンのモジュールが自動的にロードされます）
+
+```fsharp
+#r "nuget: FSharp.Data, 6.2.0"
+```
+
 ## パイプライン演算子
 
 F# には Unix のパイプラインのような書き方ができるパイプライン演算子 `|>` があります。  
