@@ -1049,6 +1049,147 @@ let toLengthOfString lst = lst |> List.map (fun x -> string x) |> List.map (fun 
 
 このようにパイプライン演算子は非常に便利なため F# のコードでは基本的にパイプライン演算子を使った書き方をします。
 
-# データ処理
+## 例外処理
 
-WIP
+`try` ブロック内で発生した例外は `with` ブロックのパターンマッチでキャッチすることができます。
+
+```fsharp
+try
+    let nullString: string = null
+    let nullStringLength = nullString.Length  // ここで NullReferenceException が発生
+    printfn $"文字列の長さ: {nullStringLength}"
+with
+| :? System.NullReferenceException ->  // :? は例外の型が一致した場合にマッチする
+    printfn "ぬるぽ"
+| e ->                                 // 条件がないのですべての例外にマッチする
+    printfn $"その他のエラーが発生: {e}"
+    reraise e                          // 例外を再スロー
+```
+
+自分で例外を投げたい場合は `raise` を使います。
+
+```fsharp
+try
+    raise (exn "自前で例外を投げる")       // exn は最も基本的な例外で文字列のメッセージを渡す（System.Exception の別名）
+with
+| e -> printfn $"例外発生！ {e.Message}"  // 出力結果: 例外発生！ 自前で例外を投げる
+```
+
+## リソースの解放
+
+`try` ブロックを抜けた場合に必ず行いたい処理は `finally` ブロックに書くことができます。  
+確保したリソースの解放を `finally` ブロックで行うことができます。
+
+```fsharp
+open System.IO
+
+let readJson() =
+    let reader = new StreamReader("sample.json")  // ファイルの読み込みを行うクラスを作成。ここでファイルリソースが確保される
+    try
+        let jsonString = reader.ReadToEnd()       // ファイルを読み込み
+        printfn $"{jsonString}"
+    finally
+        reader.Dispose()                          // ファイルリソースを解放。F# ではリソース解放は Dispose というメソッドで実装する
+```
+
+この `finally` ですが、F# で使うことはほとんどありません。  
+他の言語で `finally` で行うようなリソースの解放を自動的に行うための機能が F# に用意されているからです。
+
+`let` の代わりに `use` を使って変数を宣言すると、変数のスコープから抜けた問に自動的に `Dispose` メソッドを呼び出してリソースを解放してくれます。
+下の例は、`finally` の代わりに `use` を使って上の例と同じ処理を行っています。
+
+```fsharp
+open System.IO
+
+let readJson() =
+    use reader = new StreamReader("sample.json")  // let の代わりに use を使って変数を宣言
+    let jsonString = reader.ReadToEnd()           // ファイルを読み込み
+    printfn $"{jsonString}"
+    // 関数の終了時に reader 変数のスコープから抜けるため、reader.Dispose() が自動的に呼び出される
+```
+
+変数のスコープから抜けた時に確実に `Dispose` が呼び出されるため、例えば `reader.ReadToEnd()` を実行した際にファイルの読み込みに失敗して例外が発生した場合でも確実にファイルリソースが解放されます。
+
+## ファイルの読み込み
+
+テキストファイルの読み込みを行うためには `System.IO.File` を使います。
+
+### ファイルを全部文字列として読み込み
+
+```fsharp
+open System.IO
+
+// 第1引数はファイルパス、第2引数は文字コード
+File.ReadAllText("sample.txt", System.Text.Encoding.UTF8)
+```
+
+### ファイルを行ごとの配列として読み込み
+
+```fsharp
+open System.IO
+
+File.ReadAllLines("sample.txt", System.Text.Encoding.UTF8)
+```
+
+### ファイルを1行ずつ読み込みながら処理
+
+上記までの方法では、ファイルを全部一気に読み込んでしまいます。  
+もしファイルサイズが巨大でファイルの内容を全部メモリに読み込むのが難しい場合、1行ごとに読み込みを行いつつ処理を行います。  
+`File.ReadLines` 関数で行ごとのシーケンスが得られるので、そのシーケンスに対して処理を実装します。  
+最後にシーケンスを実体化するタイミングで実際にファイルアクセスが行われます。
+
+下の例では、行をコンマ区切りで分割し、最初の列が空だったらそこでファイル読み込みを中止します。
+
+```fsharp
+open System.IO
+
+let lines = File.ReadLines("sample.txt", System.Text.Encoding.UTF8)
+let rows = lines |> Seq.map (fun line -> line.Split(',')) |> Seq.takeWhile (fun columns -> columns[0] <> "")
+rows |> Seq.toList  // ここでシーケンスをリストに変換することで実体化している。実際にファイルアクセスが行われるのはこのタイミング
+```
+
+### バイナリファイルの読み込み
+
+ファイルをバイト配列として読み込みます。
+
+```fsharp
+open System.IO
+
+File.ReadAllBytes("sample.txt")
+```
+
+## ファイルの書き込み
+
+ファイルの読み込みを行うためには `System.IO.File` を使います。
+
+### 文字列をそのままテキストファイルに書き込み
+
+```fsharp
+open System.IO
+
+let contents = "Hello, World!"
+// 第1引数はファイルパス、第2引数は書き込む文字列、第3引数は文字コード
+// この例では文字コードにBOMなしUTF-8を指定している。BOMありUTF-8を指定する場合は System.Text.UTF8Encoding(true) を渡す
+File.WriteAllText("sample.txt", contents, System.Text.UTF8Encoding(false))
+```
+
+### 行ごとのリストをテキストファイルに書き込み
+
+```fsharp
+open System.IO
+
+let lines = ["1行目"; "2行目"; "3行目"]
+// 第2引数に行ごとのリストを渡す。リストの代わりに配列やシーケンスでもOK
+File.WriteAllLines("sample.txt", lines, System.Text.UTF8Encoding(false))
+```
+
+### バイト配列をバイナリファイルに書き込み
+
+```fsharp
+open System.IO
+
+// 接尾辞の uy は byte 型であることを表す
+let bytes = [| 0uy .. 9uy |]
+// 第2引数にバイト配列を渡す。リストやシーケンスはNG
+File.WriteAllBytes("sample.txt", bytes)
+```
