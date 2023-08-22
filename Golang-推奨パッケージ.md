@@ -84,6 +84,7 @@
 
 ## JWT
 - [github.com/golang-jwt/jwt](http://github.com/golang-jwt/jwt)
+- [github.com/go-chi/jwtauth](http://github.com/go-chi/jwtauth)
 
 ## KVS
 - [github.com/dgraph-io/badger](https://github.com/dgraph-io/badger)
