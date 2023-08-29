@@ -19,7 +19,11 @@ wip
 ## `rustc_hash`
 ## `fxhash`
 
-# `rand`
+# 数学系
+
+## `ndarray`
+
+## `rand`
 
 # コマンドライン引数
 
@@ -30,6 +34,5 @@ wip
 
 ## `anyhow`
 ## `thiserror`
-
 
 wip
