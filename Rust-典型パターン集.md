@@ -29,7 +29,9 @@ fn main() {
 
 より大きくて複雑な構造体のオブジェクトを作る場合、**Builder パターン**が役に立ちます。[[実行]](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=ea05749992bb31c716b98c84974d845b)
 
-特に、`なんとかBuilder::build()` を呼ぶ際に、指定されていないフィールド値を自動で計算したり、値を validate したりすることができるため便利です。
+Builder パターンとは、ある構造体 `Foo` を作るためのビルダー `FooBuilder` を定義する方法です。`FooBuilder` を使って初期値を設定し、最後に`FooBuilder::build()`を呼んで`Foo`のオブジェクトを構築します。
+
+特に、`FooBuilder::build()` を呼ぶ際に、指定されていないフィールド値を自動で計算したり、値を validate したりすることができるため便利です。
 
 ```rust
 #![allow(dead_code)]
