@@ -44,6 +44,7 @@ fn main() {
         .name("Japan")
         .build()
         .unwrap();
+    // 今は緯度・経度に負の値を許容しないので、unwrap で失敗する
     let _fails = GeolocationBuilder::new(Position(-1.0, 138.0))
         .build()
         .unwrap();
@@ -64,6 +65,7 @@ struct Geolocation {
 #[derive(Debug, Default)]
 struct Timezone(String);
 
+/// これがビルダー
 #[derive(Debug, Default)]
 struct GeolocationBuilder {
     name: Option<String>,
