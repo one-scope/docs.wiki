@@ -4,3 +4,4 @@ Rust でコードを書き始めて間もない頃は、**理由はよくわか�
 
 この文章では、Rust コンパイラ内部や有名な OSS でも普通に使われている、典型的な実装パターンを紹介します。
 
+なお、[Rust Design Patterns](https://rust-unofficial.github.io/patterns/intro.html) にはより多くのデザインパターンが紹介されているため、そちらを参考にしても良いでしょう。
