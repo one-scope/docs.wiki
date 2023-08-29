@@ -95,11 +95,11 @@ impl GeolocationBuilder {
         let position = self.position;
         let name = match self.name {
             Some(name) => name,
-            None => get_location_name(self.position)?
+            None => get_location_name(position)?
         };
         let timezone = match self.timezone {
             Some(timezone) => timezone,
-            None => Timezone::new(self.position)?
+            None => Timezone::new(position)?
         };
         Some(Geolocation {
             position,
