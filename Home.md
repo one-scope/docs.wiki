@@ -16,7 +16,7 @@
 
 - [入門](https://github.com/one-scope/docs/wiki/Rust-%E5%85%A5%E9%96%80)
 - [頻出クレート集](https://github.com/one-scope/docs/wiki/Rust-%E9%A0%BB%E5%87%BA%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%88%E9%9B%86)
-- [典型パターン許](https://github.com/one-scope/docs/wiki/Rust-%E5%85%B8%E5%9E%8B%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E9%9B%86)
+- [典型パターン集](https://github.com/one-scope/docs/wiki/Rust-%E5%85%B8%E5%9E%8B%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E9%9B%86)
 
 ### F#
 
