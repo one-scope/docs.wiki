@@ -1,4 +1,6 @@
-[パッケージとクレート](https://doc.rust-jp.rs/book-ja/ch07-01-packages-and-crates.html)にもある通り、クレート（crate）とはおおよそ**ライブラリ**のことです。
+[パッケージとクレート](https://doc.rust-jp.rs/book-ja/ch07-01-packages-and-crates.html) や
+[クレート](https://doc.rust-jp.rs/rust-by-example-ja/crates.html)
+にもある通り、**クレート（crate）**とはおおよそ**ライブラリ**のことです。
 
 # `log`
 # `env_logger`
