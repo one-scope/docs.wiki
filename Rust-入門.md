@@ -111,7 +111,3 @@ Hello, world!
      Running `target/release/hello`
 Hello, world!
 ```
-
-## なにかこう
-
-?
