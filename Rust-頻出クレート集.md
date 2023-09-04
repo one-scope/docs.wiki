@@ -38,3 +38,14 @@ wip
 ## `thiserror`
 
 wip
+
+# rest api 周り?
+
+## `reqwest`
+##
+
+# Python 連携
+
+## `pyo3`
+
+# WebAssembly 周り
