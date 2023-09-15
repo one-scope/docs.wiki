@@ -39,13 +39,24 @@ wip
 
 wip
 
-# rest api 周り?
-
-## `reqwest`
-##
 
 # Python 連携
 
 ## `pyo3`
 
-# WebAssembly 周り
+# WebAssembly 関連
+
+# Web サービス関連
+
+## `reqwest`
+
+# AWS Lambda 関連
+
+## [`cargo-lambda`](https://github.com/cargo-lambda/cargo-lambda) サブコマンド
+
+これはクレートではないですが、AWS Lambda 関連なので一応紹介します。
+
+しかし、これを書いている私は簡単に AWS にアクセスする術を持たないので、以下の資料を参考にしたほうが良いです:
+
+- 公式ドキュメント: https://www.cargo-lambda.info/guide/getting-started
+- AWS Lambda with Rustでレスポンスストリーミング - DevelopersIO: https://dev.classmethod.jp/articles/rust-response-streaming/
