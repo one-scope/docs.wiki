@@ -9,6 +9,8 @@
 
 プロジェクトを作り、`Cargo.toml` の `dependencies` セクションに依存を追加しましょう。
 
+手作業で `Cargo.toml` を編集する以外にも、**`cargo add クレート名` で依存を追加**することもできます。
+
 ```sh
 # アプリケーションを作る
 cargo new --bin app
@@ -17,7 +19,6 @@ cargo new --bin app
 cargo new --lib lib
 ```
 
-手作業で `Cargo.toml` を編集する以外にも、`cargo add クレート名` で自動的に依存を追加することもできます。
 
 ```toml
 #### アプリケーションの例 - app/Cargo.toml の内容
