@@ -7,7 +7,31 @@
 
 # クレートの使い方
 
-wip
+プロジェクトを作り、`Cargo.toml` の `dependencies` セクションに依存を追加しましょう。
+
+```sh
+# アプリケーションを作る
+cargo new --bin app
+
+# クレートを作る
+cargo new --lib lib
+```
+
+手作業で `Cargo.toml` を編集する以外にも、`cargo add クレート名` で自動的に依存を追加することもできます。
+
+```toml
+#### アプリケーションの例 - app/Cargo.toml の内容
+
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+log = "0.4.20" # 基本的な記述方法: クレート名 = "バージョン指定"
+```
 
 # ログ
 
@@ -56,7 +80,7 @@ wip
 
 これはクレートではないですが、AWS Lambda 関連なので一応紹介します。
 
-しかし、これを書いている私は簡単に AWS にアクセスする術を持たないので、以下の資料を参考にしたほうが良いです:
+しかし、これを書いている私は簡単に AWS にアクセスする術を持たないので、今のところは以下の資料を参考にしたほうが良いです。
 
 - 公式ドキュメント: https://www.cargo-lambda.info/guide/getting-started
 - AWS Lambda with Rustでレスポンスストリーミング - DevelopersIO: https://dev.classmethod.jp/articles/rust-response-streaming/
