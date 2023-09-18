@@ -1,5 +1,3 @@
-**WIP**
-
 - 初心者向けガイド: https://rustwasm.github.io/docs/book/game-of-life/introduction.html
   - ちょっと古いから一部参考にならないかも。
 - Wasm + Next.js: https://qiita.com/SoraKumo/items/d68b78bedda91ff08435
