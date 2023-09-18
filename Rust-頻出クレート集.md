@@ -19,7 +19,6 @@ cargo new --bin app
 cargo new --lib lib
 ```
 
-
 ```toml
 #### アプリケーションの例 - app/Cargo.toml の内容
 
@@ -36,38 +35,41 @@ log = "0.4.20" # 基本的な記述方法: クレート名 = "バージョン指
 
 # ログ
 
-## `log`
-## `env_logger`
+## [`log`](https://github.com/rust-lang/log)
+## [`env_logger`](https://github.com/rust-cli/env_logger/)
 
 # データ構造
 
-## `rustc_hash`
-## `fxhash`
-## `id-arena`
-## `typed-arena`
+## [`rustc_hash`](https://github.com/rust-lang/rustc-hash), [`hashbrown`](https://github.com/rust-lang/hashbrown), [`fxhash`](https://github.com/cbreeden/fxhash)
+
+標準の `std::collections::{HashSet, HashMap}` よりも高速な実装です。
+
+## [`id-arena`](https://github.com/fitzgen/id-arena)
+
+## [`typed-arena`](https://github.com/thomcc/rust-typed-arena)
 
 # 数学系
 
-## `ndarray`
+## [`rand`](https://github.com/rust-random/rand)
 
-## `rand`
+## [`ndarray`](https://github.com/rust-ndarray/ndarray)
 
 # コマンドライン引数
 
-## `clap`
-## `structopt`
+## [`clap`](https://github.com/clap-rs/clap)
+## [`structopt`](https://github.com/TeXitoi/structopt)
 
 # エラー
 
-## `anyhow`
-## `thiserror`
+## [`anyhow`](https://github.com/dtolnay/anyhow)
 
-wip
-
+## [`thiserror`](https://github.com/dtolnay/thiserror)
 
 # Python 連携
 
-## `pyo3`
+- 詳しくは [Rust Python 連携](https://github.com/one-scope/docs/wiki/Rust-Python-%E9%80%A3%E6%90%BA) を参照してください。
+
+## [`pyo3`](https://github.com/PyO3/pyo3)
 
 # WebAssembly 関連
 
@@ -75,17 +77,53 @@ wip
 
 ## [`wasm-bindgen`](https://github.com/rustwasm/wasm-bindgen)
 
+`#[wasm_bindgen]` attribute を利用し、Rust <-> Wasm の連携をするためのクレートです。
+
+```rust
+// README.md より
+
+use wasm_bindgen::prelude::*;
+
+// Import the `window.alert` function from the Web.
+#[wasm_bindgen]
+extern "C" {
+    fn alert(s: &str);
+}
+
+// Export a `greet` function from Rust to JavaScript, that alerts a
+// hello message.
+#[wasm_bindgen]
+pub fn greet(name: &str) {
+    alert(&format!("Hello, {}!", name));
+}
+```
+
 ## [`console_error_panic_hook`](https://github.com/rustwasm/console_error_panic_hook)
+
+デバッグ用に使われるクレートです。
+Rust 側のコードがパニックした場合に、その内容が `console.error` により報告されるようになります。（i.e. ブラウザのコンソールから確認できる）
+
+これを使わないと、バックトレースも、そもそもなぜ落ちたのかも。表示されません。
+
+```rust
+// 使い方の一例
+
+extern crate console_error_panic_hook;
+
+fn your_own_init() {
+  console_error_panic_hook::set_once();
+}
+```
 
 # 並行・非同期
 
-## `tokio`
+## [`tokio`](https://github.com/tokio-rs/tokio)
 
 # Web 関連
 
-## `axum`
+## [`axum`](https://github.com/tokio-rs/axum)
 
-## `reqwest`
+## [`reqwest`](https://github.com/seanmonstar/reqwest)
 
 # AWS Lambda 関連
 
