@@ -72,7 +72,9 @@ wip
 # WebAssembly 関連
 
 - 初心者向けガイド: https://rustwasm.github.io/docs/book/game-of-life/introduction.html
-  - ちょっと古いから参考にならないかも
+  - ちょっと古いから一部参考にならないかも。
+- Wasm + Next.js: https://qiita.com/SoraKumo/items/d68b78bedda91ff08435
+  - 結果のみ欲しいなら。
 
 以下の通りに手を動かせば、ひとまず動作するはずです。
 
@@ -109,7 +111,7 @@ extern {
 
 #[wasm_bindgen]
 pub fn hello() {
-    alert("hello wasm world!");
+    alert("hello wasm world!"); // ブラウザ上で alert が表示される
 }
 ```
 
