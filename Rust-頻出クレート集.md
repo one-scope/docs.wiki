@@ -118,7 +118,9 @@ wasm-pack build # ./pkg が生成される
                 # ./pkg/*.js や ./pkg/*.d.ts も生成されるため、これを TypeScript から利用する
 ```
 
-## [`wasm-pack`](https://github.com/rustwasm/wasm-pack) サブコマンド
+## [`wasm-pack`](https://github.com/rustwasm/wasm-pack) コマンド
+
+基本的な使い方: `wasm-pack build` で wasm バイナリや JavaScript のインタフェースを生成。
 
 ## [`wasm-bindgen`](https://github.com/rustwasm/wasm-bindgen)
 
