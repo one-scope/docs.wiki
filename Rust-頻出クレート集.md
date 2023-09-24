@@ -9,7 +9,7 @@
 
 プロジェクトを作り、`Cargo.toml` の `dependencies` セクションに依存を追加しましょう。
 
-手作業で `Cargo.toml` を編集する以外にも、**`cargo add クレート名` で依存を追加**することもできます。
+手作業で `Cargo.toml` を編集するか、**`cargo add クレート名` で依存を追加**できます。
 
 ```sh
 # アプリケーションを作る
@@ -31,18 +31,62 @@ edition = "2021"
 
 [dependencies]
 log = "0.4.20" # 基本的な記述方法: クレート名 = "バージョン指定"
+               # バージョン指定の詳細については: https://doc.rust-lang.org/cargo/reference/manifest.html#the-version-field
 ```
 
 # ログ
 
+基本事項:
+
+- ライブラリ内でのロギングには `log` クレートを使う
+  - ライブラリの開発をする際も、サンプルアプリ内ではロガー実装を使わないとログを出力できず不便です
+- アプリ内でのロギングには `log` クレートと追加のロガー実装を使う
+  - ロガー実装がないと、ログを出力することができません
+
 ## [`log`](https://github.com/rust-lang/log)
+
+ログのために、`log::info!()` や `log::debug!()` などのマクロを提供するクレートです。
+
+あくまで抽象化レイヤーとしての機能しか提供しないため、他にロガー実装を併用する必要があります。
+
 ## [`env_logger`](https://github.com/rust-cli/env_logger/)
+
+比較的シンプルなロガー実装のひとつです。広く使われている印象があります。
+
+```rust
+// $ RUST_LOG=debug cargo run
+// [2023-09-01T00:00:00Z INFO  app] hello
+
+extern crate env_logger;
+extern crate log;
+
+fn main() {
+    // main 関数の先頭やアプリの初期化時に呼ぶ
+    env_logger::init();
+
+    log::debug!("Debugging...");
+    log::warn!("Warning!");
+    log::info!("Hello");
+    log::error!("Oops!");
+}
+```
 
 # データ構造
 
 ## [`rustc_hash`](https://github.com/rust-lang/rustc-hash), [`hashbrown`](https://github.com/rust-lang/hashbrown), [`fxhash`](https://github.com/cbreeden/fxhash)
 
 標準の `std::collections::{HashSet, HashMap}` よりも高速な実装です。
+
+[適当な方法で性能を測ってみる](https://github.com/maekawatoshiki/rust-hash-playground/blob/4233cd6883cd3479006ae24308d69cb818ba7004/benches/main.rs)と、以下のようになりました。
+`rustc_hash` や `fxhash` を使うと良いでしょう。
+
+| Benchmark Name | Insert time [ms] | Get time [ms] |
+| -------------- | ---------------- | ------------- |
+| hashbrown      | 22.271           | 28.452        |
+| rustc_hash     | **16.823**       | **24.665**    |
+| fxhash         | 18.076           | 24.740        |
+| std            | 36.279           | 72.260        |
+
 
 ## [`id-arena`](https://github.com/fitzgen/id-arena)
 
@@ -135,3 +179,4 @@ fn your_own_init() {
 
 - 公式ドキュメント: https://www.cargo-lambda.info/guide/getting-started
 - AWS Lambda with Rustでレスポンスストリーミング - DevelopersIO: https://dev.classmethod.jp/articles/rust-response-streaming/
+
