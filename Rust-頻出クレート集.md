@@ -55,7 +55,10 @@ log = "0.4.20" # 基本的な記述方法: クレート名 = "バージョン指
 
 ```rust
 // $ RUST_LOG=debug cargo run
-// [2023-09-01T00:00:00Z INFO  app] hello
+// [2023-09-24T10:08:16Z DEBUG a] Debugging...
+// [2023-09-24T10:08:16Z WARN  a] Warning!
+// [2023-09-24T10:08:16Z INFO  a] Hello
+// [2023-09-24T10:08:16Z ERROR a] Oops!
 
 extern crate env_logger;
 extern crate log;
