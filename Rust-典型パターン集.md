@@ -4,7 +4,98 @@ Rust でコードを書き始めて間もない頃は、**理由はよくわか�
 
 この文章では、Rust コンパイラ内部や有名な OSS でも普通に使われている、典型的な実装パターンを紹介します。
 
-なお、[Rust Design Patterns](https://rust-unofficial.github.io/patterns/intro.html) にはより多くのデザインパターンが紹介されているため、そちらを参考にしても良いでしょう。
+なお、典型的なデザインパターンについては [Rust Design Patterns](https://rust-unofficial.github.io/patterns/intro.html) にまとめられているため、そちらを参考にしても良いでしょう。
+
+# ファイルの読み書き
+
+# 木構造の作り方
+
+WIP
+
+```rust
+#[derive(Debug)]
+enum Node {
+    Binary(Box<Node>, Box<Node>),
+    Leaf(i32),
+}
+
+fn main() {
+    let tree = Node::Binary(Box::new(Node::Leaf(1)), Box::new(Node::Leaf(2)));
+    println!("{:#?}", tree);
+}
+```
+
+```rust
+use typed_arena::Arena;
+
+#[derive(Debug)]
+enum Node<'a> {
+    Binary(&'a Node<'a>, &'a Node<'a>),
+    Leaf(i32),
+}
+
+fn main() {
+    let arena = Arena::new();
+    let l1 = arena.alloc(Node::Leaf(1));
+    let l2 = arena.alloc(Node::Leaf(2));
+    let root = arena.alloc(Node::Binary(l1, l2));
+    println!("{:#?}", root);
+}
+```
+
+```rust
+use std::fmt::{self, Display, Formatter};
+
+use id_arena::{Arena, Id};
+
+#[derive(Debug)]
+enum Node {
+    Binary(Id<Node>, Id<Node>),
+    Leaf(i32),
+}
+
+struct DisplayNode<'a> {
+    arena: &'a Arena<Node>,
+    root: Id<Node>,
+}
+
+fn main() {
+    let mut arena: Arena<Node> = Arena::new();
+    let l1 = arena.alloc(Node::Leaf(1));
+    let l2 = arena.alloc(Node::Leaf(2));
+    let root = arena.alloc(Node::Binary(l1, l2));
+    println!(
+        "{}",
+        DisplayNode {
+            arena: &arena,
+            root
+        }
+    );
+}
+
+impl<'a> Display for DisplayNode<'a> {
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+        match self.arena[self.root] {
+            Node::Binary(l, r) => {
+                write!(
+                    f,
+                    "Binary({}, {})",
+                    DisplayNode {
+                        arena: self.arena,
+                        root: l
+                    },
+                    DisplayNode {
+                        arena: self.arena,
+                        root: r
+                    }
+                )
+            }
+            Node::Leaf(i) => write!(f, "Leaf({})", i),
+        }
+    }
+}
+
+```
 
 # 複雑な構造体の初期化
 
