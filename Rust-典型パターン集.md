@@ -8,9 +8,13 @@ Rust でコードを書き始めて間もない頃は、**理由はよくわか�
 
 # ファイルの読み書き
 
-# 木構造の作り方
+# グラフの作り方
 
 WIP
+
+簡単のため、ここでは木を構築する。
+
+- 一般的な方法
 
 ```rust
 #[derive(Debug)]
@@ -24,6 +28,8 @@ fn main() {
     println!("{:#?}", tree);
 }
 ```
+
+- 相互に参照などしたいなら
 
 ```rust
 use typed_arena::Arena;
@@ -42,6 +48,8 @@ fn main() {
     println!("{:#?}", root);
 }
 ```
+
+- `typed_arena` に求めるもの + グラフを構築した後編集したいなら
 
 ```rust
 use std::fmt::{self, Display, Formatter};
