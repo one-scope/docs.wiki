@@ -35,7 +35,8 @@ fn main() {
 }
 ```
 
-- 相互に参照などしたいなら
+- あるノードを複数ノードが参照するなら
+- ノード同士が相互に参照する場合があるなら
 
 ```rust
 use typed_arena::Arena;
@@ -55,7 +56,7 @@ fn main() {
 }
 ```
 
-- `typed_arena` に求めるもの + グラフを構築した後編集したいなら
+- `typed_arena` に求めるもの + グラフを構築した後編集もしたいなら
 
 ```rust
 use std::fmt::{self, Display, Formatter};
