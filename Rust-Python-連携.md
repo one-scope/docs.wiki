@@ -1,6 +1,11 @@
-TBA
+Python から Rust で書かれたコードを呼び出したいときは、[pyo3](https://github.com/PyO3/pyo3) クレートを使うことでバインディングの作成が簡単に行えます。
 
-Python から Rust で書かれたコードを呼び出したい場合、それは [pyo3](https://github.com/PyO3/pyo3) クレートを使うことで実現できます。
+この文章では、pyo3 の基本的な導入方法を解説します。
 
-[ユーザーガイド](https://pyo3.rs/latest) も参考にしてください。
+[公式ユーザーガイド](https://pyo3.rs/latest) も参考にしてください。
 
+# プロジェクト設定
+
+# Rust 側コード
+
+# Python 側コード
