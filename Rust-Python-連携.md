@@ -6,6 +6,18 @@ Python から Rust で書かれたコードを呼び出したいときは、[pyo
 
 # プロジェクト設定
 
+```toml
+...
+
+[lib]
+...
+crate-type = [ "cdylib" ]
+
+[dependencies]
+...
+pyo3 = { version = "0.20.0", features = [ "extension-module" ] }
+```
+
 # Rust 側コード
 
 # Python 側コード
