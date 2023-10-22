@@ -8,6 +8,7 @@
 
 - [maturin](https://github.com/PyO3/maturin) のインストール
   - maturin は、ビルドや Python モジュールの作成などを担当します
+  - ほとんど cargo は使いません
 
 ```bash
 python3 -m venv env
@@ -50,20 +51,21 @@ pyo3 = { version = "0.20.0", features = [ "extension-module" ] }
 
 # Rust 側コード
 
+まずは簡単な例から見ていきましょう。
+
 - `src/lib.rs` を以下のように記述
 
 ```rust
 use pyo3::{pyfunction, pymodule, types::PyModule, wrap_pyfunction, PyResult, Python};
 
-/// Formats the sum of two numbers as string.
+/// 2 つの数を足し、文字列として返す
 #[pyfunction]
 fn sum_as_string(a: usize, b: usize) -> PyResult<String> {
     Ok((a + b).to_string())
 }
 
-/// A Python module implemented in Rust. The name of this function must match
-/// the `lib.name` setting in the `Cargo.toml`, else Python will not be able to
-/// import the module.
+/// Rust で実装された Python モジュール
+/// 関数名は `lib.name` (in Cargo.toml) と同じにしてください
 #[pymodule]
 fn sample(_py: Python<'_>, m: &PyModule) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(sum_as_string, m)?)?;
@@ -84,4 +86,57 @@ python3
 '3'
 ```
 
-# Python 側コード
+- `maturin build` は、ビルドのみを行います
+     - `./target/wheels/` に `*.whl` が生成されます
+
+```bash
+maturin build # --release
+pip install ./target/wheels/*.whl
+```
+
+# ロギング
+
+Rust 側で `log::info!(...)` などによりログを出力しても、そのままだと Python 側からログを取得できません。
+これを解消するために、`pyo3-log` クレートを使います。
+
+- 依存の追加
+
+```bash
+cargo add pyo3-log
+cargo add log # このサンプルでは src/lib.rs で log::info!() を使うため追加
+```
+
+- `src/lib.rs` の編集
+
+```diff
+...
+
+/// 2 つの数を足し、文字列として返す
+#[pyfunction]
+fn sum_as_string(a: usize, b: usize) -> PyResult<String> {
++   log::info!("a = {a}, b = {b}");
+    Ok((a + b).to_string())
+}
+
+/// Rust で実装された Python モジュール
+/// 関数名は `lib.name` (in Cargo.toml) と同じにしてください
+#[pymodule]
+fn sample(_py: Python<'_>, m: &PyModule) -> PyResult<()> {
++   pyo3_log::init();
+    m.add_function(wrap_pyfunction!(sum_as_string, m)?)?;
+    Ok(())
+}
+```
+
+これで、Python 側からログを確認することができます
+
+```bash
+maturin develop -r
+python3
+>>> import logging
+>>> logging.basicConfig(level=logging.INFO)
+>>> import sample
+>>> sample.sum_as_string(1, 2)
+INFO:sample:a = 1, b = 2
+'3'
+```
