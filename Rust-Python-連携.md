@@ -37,7 +37,7 @@ maturin init
 
 ```toml
 [package]
-name = "sample"
+name = "sample-crate"
 version = "0.1.0"
 edition = "2021"
 
