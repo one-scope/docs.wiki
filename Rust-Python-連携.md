@@ -140,3 +140,204 @@ python3
 INFO:sample:a = 1, b = 2
 '3'
 ```
+
+# サンプル - 正規表現
+
+[こちらのページの下部（「Python 🤝 Rust」は意外と簡単⁠、それでも「銀の弾丸など無い」）](https://gihyo.jp/article/2023/07/monthly-python-2307)
+で紹介されている、
+正規表現を使ったコードを高速化してみましょう。
+
+### 改良前
+
+まずは、以下のようにプロジェクトを構成してください。
+
+<details>
+
+<summary>コード例</summary>
+
+- `Cargo.toml`
+
+```toml
+[package]
+name = "example"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "replacer"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = "0.18.1"
+regex = "1.10.2"
+```
+
+- `src/lib.rs`
+
+```rust
+use pyo3::prelude::*;
+use regex::Regex;
+
+// 引数で指定された正規表現を使用して、テキストを置換する関数
+#[pyfunction]
+fn replace_with_pattern(pattern: &str, text: &str, replacement: &str) -> String {
+    let re = Regex::new(pattern).unwrap();
+    re.replace_all(text, replacement).to_string()
+}
+
+/// A Python module implemented in Rust.
+#[pymodule]
+fn replacer(_py: Python, m: &PyModule) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(replace_with_pattern, m)?)?;
+    Ok(())
+}
+```
+
+- `bench.py`
+
+```python
+import re
+import replacer
+from timeit import timeit
+
+
+# 引数で指定された正規表現を使用して、テキストを置換する関数
+def replace_with_pattern(pattern, text, replacement):
+    return re.sub(pattern, replacement, text)
+
+
+if __name__ == "__main__":
+    pattern = r"\d+"  # 正規表現パターン
+    text = "Hello01Python23Rust45with678maturin"  # 置換対象文字列
+    replacement = "-"  # 置換する文字列
+
+    loop = 100  # 繰り返し実行回数
+
+    # 本スクリプト内のPython関数を実行
+    p_res = timeit(
+        lambda: replace_with_pattern(pattern, text, replacement), number=loop
+    )
+    p_time = p_res / loop * 1_000_000  # 1回あたりの平均実行時間をマイクロ秒で計算
+    print(f"Python Avg: {p_time:.2f} μs/call")
+
+    # Pythonバインディングによる実行
+    r_res = timeit(
+        lambda: replacer.replace_with_pattern(pattern, text, replacement), number=loop
+    )
+    r_time = r_res / loop * 1_000_000  # 1回あたりの平均実行時間をマイクロ秒で計算
+    print(f"Rust Avg: {r_time:.2f} μs/call")
+```
+
+</details>
+
+この状態で `python3 bench.py` を実行すると、手元（MacBook Pro M1 Pro）では以下のような結果となりました。
+Python の方が速いですね。
+
+```
+Python Avg: 1.97 μs/call
+Rust Avg: 75.35 μs/call
+```
+
+### 改良後
+
+Rust の方が遅いのは、`replace_with_pattern()` が呼ばれるたびに `Regex::new` しているためです。
+
+以下のようにコードを修正します。
+
+<details>
+
+<summary>コード例</summary>
+
+- `src/lib.rs`
+
+```rust
+use pyo3::prelude::*;
+use regex::Regex;
+
+#[pyclass]
+pub struct PyRegex(Regex);
+
+// 文字列を Regex に変換
+#[pyfunction]
+fn compile(pattern: &str) -> PyRegex {
+    let re = Regex::new(pattern).unwrap();
+    PyRegex(re)
+}
+
+// 引数で指定された正規表現を使用して、テキストを置換する関数
+#[pyfunction]
+fn replace_with_pattern(pattern: &str, text: &str, replacement: &str) -> String {
+    let re = Regex::new(pattern).unwrap();
+    re.replace_all(text, replacement).to_string()
+}
+
+// 引数で指定された PyRegex を使用して、テキストを置換する関数
+#[pyfunction]
+fn replace_with_pattern2(pattern: &PyRegex, text: &str, replacement: &str) -> String {
+    pattern.0.replace_all(text, replacement).to_string()
+}
+
+/// A Python module implemented in Rust.
+#[pymodule]
+fn replacer(_py: Python, m: &PyModule) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(compile, m)?)?;
+    m.add_function(wrap_pyfunction!(replace_with_pattern, m)?)?;
+    m.add_function(wrap_pyfunction!(replace_with_pattern2, m)?)?;
+    Ok(())
+}
+```
+
+- `bench.py`
+
+```python
+import re
+import replacer
+from timeit import timeit
+
+
+# 引数で指定された正規表現を使用して、テキストを置換する関数
+def replace_with_pattern(pattern, text, replacement):
+    return re.sub(pattern, replacement, text)
+
+
+if __name__ == "__main__":
+    pattern = r"\d+"  # 正規表現パターン
+    text = "Hello01Python23Rust45with678maturin"  # 置換対象文字列
+    replacement = "-"  # 置換する文字列
+
+    loop = 100  # 繰り返し実行回数
+
+    # 本スクリプト内のPython関数を実行
+    p_res = timeit(
+        lambda: replace_with_pattern(pattern, text, replacement), number=loop
+    )
+    p_time = p_res / loop * 1_000_000  # 1回あたりの平均実行時間をマイクロ秒で計算
+    print(f"Python Avg: {p_time:.2f} μs/call")
+
+    # Pythonバインディングによる実行
+    r_res = timeit(
+        lambda: replacer.replace_with_pattern(pattern, text, replacement), number=loop
+    )
+    r_time = r_res / loop * 1_000_000  # 1回あたりの平均実行時間をマイクロ秒で計算
+    print(f"Rust Avg: {r_time:.2f} μs/call")
+
+    # Pythonバインディングによる実行
+    r = replacer.compile(pattern)
+    r_res = timeit(
+        lambda: replacer.replace_with_pattern2(r, text, replacement), number=loop
+    )
+    r_time = r_res / loop * 1_000_000  # 1回あたりの平均実行時間をマイクロ秒で計算
+    print(f"Rust 2 Avg: {r_time:.2f} μs/call")
+
+```
+
+</details>
+
+このように実装することで、Rust の方が速くなります。
+
+```
+Python Avg: 1.99 μs/call
+Rust Avg: 72.86 μs/call
+Rust 2 Avg: 0.60 μs/call
+```
+
