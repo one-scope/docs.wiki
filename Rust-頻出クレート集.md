@@ -182,4 +182,4 @@ fn your_own_init() {
 
 - 公式ドキュメント: https://www.cargo-lambda.info/guide/getting-started
 - AWS Lambda with Rustでレスポンスストリーミング - DevelopersIO: https://dev.classmethod.jp/articles/rust-response-streaming/
-
+- Create a Lambda in Rust using Terraform - maahl.net: https://maahl.net/blog/rust-aws-lambda/
