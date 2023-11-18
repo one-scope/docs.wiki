@@ -11,6 +11,53 @@ Rust でコードを書き始めて間もない頃は、**理由はよくわか�
 
 # ファイルの読み書き
 
+## 読み込み
+
+- 一度にすべて読み込む
+
+```rs
+use std::fs;
+
+fn main() {
+    let filename = "input.txt"; // 読み込むファイルの名前
+
+    match fs::read_to_string(filename) {
+        Ok(body) => {
+            println!("{}", body)
+        }
+        Err(error) => {
+            panic!("Failed to read file: {error}")
+        }
+    }
+}
+```
+
+## 書き込み
+
+- 一度にすべて書き込む
+
+```rust
+use std::fs::File;
+use std::io::Write;
+
+fn main() {
+    let filename = "output.txt"; // 書き込むファイルの名前
+    let contents = "Hello, Rust!"; // ファイルに書き込む内容
+
+    let mut file = match File::create(filename) {
+        Ok(file) => file,
+        Err(error) => {
+            panic!("Failed to create file: {error}")
+        }
+    };
+
+    match file.write_all(contents.as_bytes()) {
+        Ok(_) => println!("File written successfully"),
+        Err(error) => panic!("Failed to write file: {error}"),
+    }
+}
+```
+
 # 文字列を一文字づつ読む
 
 # `String` と `&str` の使い分け
