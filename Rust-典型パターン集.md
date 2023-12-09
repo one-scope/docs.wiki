@@ -60,6 +60,21 @@ fn main() {
 
 # 文字列を一文字づつ読む
 
+- 一文字の定義については公式ドキュメントを参照してください
+  - > The char type represents a single character. More specifically, since ‘character’ isn’t a well-defined concept in Unicode, char is a ‘Unicode scalar value’.
+    >
+    > https://doc.rust-lang.org/std/primitive.char.html
+
+```rust
+fn main() {
+    let string = "hello world"; // 対象となる文字列
+
+    for c in string.chars() {
+        println!("{c}"); // 1行に1文字づつ表示
+    }
+}
+```
+
 # `String` と `&str` の使い分け
 
 # グラフの作り方
