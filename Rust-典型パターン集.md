@@ -77,6 +77,72 @@ fn main() {
 
 # `String` と `&str` の使い分け
 
+一度ドキュメントに目を通しておくと良いでしょう。
+
+- `String`: [公式ドキュメント](https://doc.rust-lang.org/std/string/struct.String.html)
+- `str`: [公式ドキュメント](https://doc.rust-lang.org/std/primitive.str.html)
+
+これらの使い分けを一言で表すのは難しいですが、以下のようにパターン分けすることはできます。
+
+### 関数の引数・戻り値
+
+- 引数は `&str` で受け取ることが多い
+- 戻り値は `String` で返すことが多い
+
+```rust
+fn greet(s: &str) -> String {
+    format!("Hello, {}!", s)
+}
+
+//
+// その他...
+//
+
+// これはできない
+fn greet(s: &str) -> &str {
+    format!("Hello, {}!", s)
+}
+
+// できるが、これを選ぶ意味がない
+fn greet(s: &String) -> &str {
+    format!("Hello, {}!", s)
+}
+
+// できるが、これを選ぶ意味がない
+// 書き捨てるコードならこれでも良い （スクリプト言語の文字列は String のようなものだから）
+fn greet(s: String) -> String {
+    format!("Hello, {}!", s)
+}
+
+// in-place に書き換えたいなら、こうするしかない
+fn greet(s: &mut String) {
+    *s = format!("Hello, {}!", s);
+}
+```
+
+### 構造体に文字列を持たせる
+
+- 基本的に `String` を持たせた方が楽ではある
+
+```rust
+struct Person {
+    name: String,
+}
+```
+
+- `&str` を持たせる場合は、ライフタイムを考慮する必要がある
+  - ライフタイムは伝播していく点に注意
+
+```rust
+struct Person<'a> {
+    name: &'a str,
+}
+
+struct People<'a> {
+    people: Vec<Person<'a>>, // ライフタイムが伝播していく
+}
+```
+
 # グラフの作り方
 
 <details>
