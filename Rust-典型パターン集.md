@@ -120,6 +120,14 @@ fn greet(s: &mut String) {
 }
 ```
 
+もちろん例外もあります
+
+```rust
+fn first_half(s: &str) -> &str {
+    assert(s.len() >= 2);
+    s[..s.len() / 2]
+}
+
 ### 構造体に文字列を持たせる
 
 - 基本的に `String` を持たせた方が楽ではある
