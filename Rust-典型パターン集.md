@@ -123,10 +123,12 @@ fn greet(s: &mut String) {
 もちろん例外もあります
 
 ```rust
+// String を返す必要はない
 fn first_half(s: &str) -> &str {
-    assert(s.len() >= 2);
-    s[..s.len() / 2]
+    assert!(s.len() >= 2);
+    &s[..s.len() / 2]
 }
+```
 
 ### 構造体に文字列を持たせる
 
