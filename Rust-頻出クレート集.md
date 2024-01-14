@@ -91,9 +91,75 @@ fn main() {
 | std            | 36.279           | 72.260        |
 
 
+## [`typed-arena`](https://github.com/thomcc/rust-typed-arena)
+
+相互参照を含むグラフのような構造を扱う場合、Typed Arena を使うと便利です。
+
+[こちらの記事](https://qnighy.hatenablog.com/entry/2017/04/28/070000)も参考になります。
+
+```rust
+use std::cell::RefCell;
+
+use typed_arena::Arena;
+
+type NodeRef<'a> = &'a Node<'a>;
+
+struct Node<'a> {
+    name: String,
+    children: RefCell<Vec<NodeRef<'a>>>,
+}
+
+fn main() {
+    let arena = Arena::new();
+    // ノードへの参照が返ってくる
+    let a = arena.alloc(Node {
+        name: "a".to_string(),
+        children: RefCell::new(vec![]),
+    });
+    let b = arena.alloc(Node {
+        name: "b".to_string(),
+        children: RefCell::new(vec![]),
+    });
+    a.children.borrow_mut().push(a);
+    a.children.borrow_mut().push(b);
+    b.children.borrow_mut().push(a);
+    b.children.borrow_mut().push(b);
+}
+```
+
 ## [`id-arena`](https://github.com/fitzgen/id-arena)
 
-## [`typed-arena`](https://github.com/thomcc/rust-typed-arena)
+Typed Arena で可能なことに加えて、ライフタイムを持たない識別子（=単なるID）が必要な場合に使えます。
+
+```rust
+use id_arena::{Arena, Id};
+
+type NodeID = Id<Node>;
+
+struct Node {
+    name: String,
+    children: Vec<NodeID>,
+}
+
+fn main() {
+    let mut arena = Arena::<Node>::new();
+    // ノードへの参照ではなく、ノードの ID が返ってくる
+    let a = arena.alloc(Node {
+        name: "a".to_string(),
+        children: vec![],
+    });
+    let b = arena.alloc(Node {
+        name: "b".to_string(),
+        children: vec![],
+    });
+    // ID であるため、ノードへの参照を取得するには `&arena[a]` 等と記述
+    arena[a].children.push(a);
+    arena[a].children.push(b);
+    arena[b].children.push(a);
+    arena[b].children.push(b);
+}
+
+```
 
 # 数学系
 
@@ -183,3 +249,4 @@ fn your_own_init() {
 - 公式ドキュメント: https://www.cargo-lambda.info/guide/getting-started
 - AWS Lambda with Rustでレスポンスストリーミング - DevelopersIO: https://dev.classmethod.jp/articles/rust-response-streaming/
 - Create a Lambda in Rust using Terraform - maahl.net: https://maahl.net/blog/rust-aws-lambda/
+
