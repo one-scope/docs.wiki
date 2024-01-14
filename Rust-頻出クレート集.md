@@ -165,7 +165,37 @@ fn main() {
 
 ## [`rand`](https://github.com/rust-random/rand)
 
+標準ライブラリは乱数生成器を提供しないため、`rand`クレートを使います。
+
+[こちらのガイド](https://rust-random.github.io/book/guide-start.html)も参考になります。
+
+```rust
+use rand::Rng; // Rng は rng.gen() を使うために必要な trait
+
+fn main() {
+    let mut rng = rand::thread_rng();
+    let n: u32 = rng.gen();
+    println!("u32 random number {}", n);
+    let f: f64 = rng.gen();
+    println!("f64 random number {}", f);
+}
+```
+
 ## [`ndarray`](https://github.com/rust-ndarray/ndarray)
+
+`numpy` 相当のクレートです。
+
+```rust
+// 2次元配列の足し算
+
+use ndarray::Array2;
+
+fn main() {
+    let x = Array2::<f64>::from_elem((2, 3), 1.0);
+    let y = Array2::<f64>::from_shape_vec((2, 3), vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+    println!("{:?}", x + y);
+}
+```
 
 # コマンドライン引数
 
